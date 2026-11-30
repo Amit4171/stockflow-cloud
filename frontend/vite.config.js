@@ -15,7 +15,6 @@ const server = {
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: '/stockflow-cloud/',
   server,
   preview: { ...server, port: 4173 },
   build: {
