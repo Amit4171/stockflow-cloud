@@ -1,0 +1,91 @@
+# Render blueprint: Dashboard > New > Blueprint > pick this repo.
+# One web service runs the API and serves the built frontend. The database is
+# MongoDB Atlas (set MONGO_URI). Values marked `sync: false` are typed into
+# the Render dashboard - they are never stored in this file.
+#
+# For a staging copy, duplicate the service with APP_ENV=staging and
+# ALLOW_MOCK_PAYMENTS=true, and its own Atlas database.
+
+services:
+  - type: web
+    name: stockflow-cloud
+    runtime: node
+    plan: starter            # always-on; the free plan sleeps and stops reminder emails
+    region: singapore        # closest Render region to India
+    buildCommand: MONGOMS_DISABLE_POSTINSTALL=1 npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: false        # deploy by hand after tests pass and a backup is taken
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        sync: false            # 64 hex chars; keep a copy outside Render
+      - key: APP_URL
+        sync: false            # e.g. https://app.your-domain.in
+      - key: PLATFORM_ADMINS
+        sync: false
+      - key: SELLER_NAME
+        value: StockFlow Cloud
+      - key: SELLER_STATE
+        value: KA
+      - key: SELLER_GSTIN
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
+      # "Connect with ..." marketplace apps (optional; see backend/.env.example)
+      - key: SHOPIFY_API_KEY
+        sync: false
+      - key: SHOPIFY_API_SECRET
+        sync: false
+      - key: AMAZON_SP_APP_ID
+        sync: false
+      - key: AMAZON_LWA_CLIENT_ID
+        sync: false
+      - key: AMAZON_LWA_CLIENT_SECRET
+        sync: false
+      - key: FLIPKART_APP_ID
+        sync: false
+      - key: FLIPKART_APP_SECRET
+        sync: false
+      - key: FLIPKART_SANDBOX_APP_ID
+        sync: false
+      - key: FLIPKART_SANDBOX_APP_SECRET
+        sync: false
+      - key: SEED_ON_START
+        value: "false"
+      - key: RUN_MIGRATIONS_ON_START
+        value: "true"
+
+  # Optional separate worker (see docs/deployment/README.md, "Background
+  # worker"). Uncomment, copy the same envVars as above, and set
+  # JOB_WORKER=false and AUTO_REMINDERS=false on the web service.
+  # - type: worker
+  #   name: stockflow-cloud-worker
+  #   runtime: node
+  #   plan: starter
+  #   region: singapore
+  #   buildCommand: MONGOMS_DISABLE_POSTINSTALL=1 npm ci
+  #   startCommand: npm run worker

@@ -1,0 +1,9 @@
+{
+  "serverUrl": "https://app.your-stockflow-domain.in",
+  "tallyUrl": "http://127.0.0.1:9000",
+  "postEverySeconds": 10,
+  "mastersEveryMinutes": 360,
+  "stockEveryMinutes": 60,
+  "voucherGapMs": 300,
+  "tallyTimeoutMs": 30000
+}

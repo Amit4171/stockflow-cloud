@@ -1,0 +1,45 @@
+{
+  "name": "stockflow-cloud",
+  "version": "0.1.0",
+  "private": true,
+  "description": "StockFlow Cloud - multi-tenant inventory, manufacturing and operations SaaS (MERN)",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "seed": "npm run seed -w backend --",
+    "migrate": "npm run migrate -w backend --",
+    "backup": "npm run backup -w backend --",
+    "restore": "npm run restore -w backend --",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "worker": "npm run worker -w backend",
+    "test": "jest",
+    "test:frontend": "node --test frontend/src/utils/csv.test.mjs",
+    "test:watch": "jest --watch",
+    "test:bridge": "node --test tally-bridge/tests/"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "jest": "^30.0.0",
+    "supertest": "^7.1.0"
+  },
+  "license": "UNLICENSED",
+  "overrides": {
+    "glob": "^14.0.5",
+    "minimatch": "^11.0.8"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "@parcel/watcher": true,
+    "mongodb-memory-server": true,
+    "@scarf/scarf": false
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@stockflow/backend",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon --watch src src/server.js",
+    "start": "node src/server.js",
+    "worker": "node src/worker.js",
+    "seed": "node src/scripts/seed.js",
+    "migrate": "node src/scripts/migrate.js",
+    "backup": "node src/scripts/backup.js",
+    "restore": "node src/scripts/restore.js"
+  },
+  "dependencies": {
+    "@sentry/node": "^11.12.0",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb-memory-server": "^11.0.0",
+    "mongoose": "^8.18.0",
+    "morgan": "^1.10.0",
+    "nodemailer": "^10.5.0",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

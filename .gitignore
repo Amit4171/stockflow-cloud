@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+
+# builds
+frontend/dist/
+dist/
+build/
+
+# env - only the .example files are committed
+.env
+.env.*
+!.env.example
+
+# test output
+coverage/
+
+# logs
+*.log
+npm-debug.log*
+
+# editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# local tooling caches
+.cache/
+
+# database backups made by `npm run backup` - may contain customer data
+backups/

@@ -1,0 +1,12 @@
+node_modules
+**/node_modules
+frontend/dist
+coverage
+backups
+.git
+.env
+**/.env
+*.log
+docs
+tests
+tally-bridge

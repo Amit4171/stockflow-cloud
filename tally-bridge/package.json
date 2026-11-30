@@ -1,0 +1,17 @@
+{
+  "name": "stockflow-tally-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Connects a TallyPrime on this PC to StockFlow Cloud. Talks to Tally on localhost and only makes outgoing HTTPS calls.",
+  "main": "src/index.js",
+  "bin": { "stockflow-tally-bridge": "src/index.js" },
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "start": "node src/index.js run",
+    "status": "node src/index.js status",
+    "simulator": "node scripts/fake-tally.js",
+    "package": "node scripts/package.js",
+    "test": "node --test tests/"
+  },
+  "license": "UNLICENSED"
+}
